@@ -188,6 +188,64 @@
       </div>
     </div>
 
+    <div class="card shadow-sm mb-4" id="tutorial-kegiatan">
+      <div class="card-header bg-white fw-bold"><i class="bi bi-journal-text text-primary me-1"></i>Tutorial Detail: Input Kegiatan sampai Verifikasi Ulang</div>
+      <div class="card-body small">
+        <h2 class="h6 fw-bold">A. Membuat kegiatan baru</h2>
+        <ol>
+          <li>Buka menu <strong>Kegiatan & Surat Tugas</strong>.</li>
+          <li>Klik <strong>Surat Tugas Baru</strong>.</li>
+          <li>Isi nomor surat tugas, tanggal surat, tahun anggaran, tanggal pelaksanaan, tempat, dan tema.</li>
+          <li>Klik <strong>Simpan & Lanjut ke Rincian</strong>.</li>
+        </ol>
+
+        <h2 class="h6 fw-bold mt-3">B. Menambah peserta / pendamping</h2>
+        <ol>
+          <li>Pada halaman rincian, klik <strong>Tambah Peserta / Pendamping</strong>.</li>
+          <li>Pilih peserta dari daftar Anggota DPRD atau Pendamping.</li>
+          <li>Pilih pos anggaran yang dibebani (default otomatis untuk DPRD).</li>
+          <li>Isi dana awal jika ada.</li>
+          <li>Tambahkan rincian biaya: jenis biaya, volume, tarif.</li>
+          <li>Klik <strong>Simpan Peserta</strong>.</li>
+        </ol>
+
+        <h2 class="h6 fw-bold mt-3">C. Mengajukan verifikasi</h2>
+        <ol>
+          <li>Pastikan minimal satu peserta dan rincian biaya sudah terisi.</li>
+          <li>Klik <strong>Ajukan Verifikasi</strong>.</li>
+          <li>Status berubah dari <strong>DRAFT</strong> menjadi <strong>DIAJUKAN</strong>.</li>
+          <li>Saldo anggaran belum berkurang.</li>
+        </ol>
+
+        <h2 class="h6 fw-bold mt-3">D. Proses verifikasi oleh PPTK/Admin</h2>
+        <ol>
+          <li>PPTK membuka <strong>Antrian Verifikasi</strong>.</li>
+          <li>Periksa surat tugas, peserta, pos anggaran, dan rincian biaya.</li>
+          <li>Pilih tindakan:
+            <ul>
+              <li><strong>Setujui</strong> → status menjadi <strong>AKTIF</strong>, realisasi masuk ke saldo pos.</li>
+              <li><strong>Tolak</strong> → wajib isi catatan, status menjadi <strong>DITOLAK</strong>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h2 class="h6 fw-bold mt-3">E. Jika kegiatan ditolak</h2>
+        <ol>
+          <li>Baca catatan penolakan pada banner merah.</li>
+          <li>Perbaiki data peserta, pos, atau rincian biaya.</li>
+          <li>Klik <strong>Ajukan Verifikasi</strong> kembali.</li>
+          <li>Status berubah kembali menjadi <strong>DIAJUKAN</strong>.</li>
+        </ol>
+
+        <h2 class="h6 fw-bold mt-3">F. Setelah disetujui (AKTIF)</h2>
+        <ol>
+          <li>Realisasi pos anggaran bertambah.</li>
+          <li>Bukti rekap dapat dicetak.</li>
+          <li>Jika perlu perbaikan, batalkan kegiatan (dengan alasan) lalu buat kegiatan baru (revisi).</li>
+        </ol>
+      </div>
+    </div>
+
     <div class="card shadow-sm mb-4" id="menu-verifikasi">
       <div class="card-header bg-white fw-bold"><i class="bi bi-check2-square text-primary me-1"></i>Alur Verifikasi dan Cetak</div>
       <div class="card-body small">

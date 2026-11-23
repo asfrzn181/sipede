@@ -560,7 +560,7 @@
                 <p class="small text-muted mb-2">
                   Jelaskan sumber penggunaan anggaran atau catatan pembebanan dana. Keterangan wajib diisi untuk semua peserta.
                 </p>
-                <textarea class="form-control form-control-sm" name="alasan_pengalihan" id="inpAlasanPengalihan" rows="2" required
+                <textarea class="form-control form-control-sm" name="alasan_pengalihan" id="inpAlasanPengalihan" rows="2"
                           placeholder="Contoh: Anggaran kegiatan melekat pada pos anggota yang bersangkutan."></textarea>
               </div>
             </div>
@@ -913,11 +913,6 @@ $(function(){
     var posId = $('#posAnggaranSelect').val() || null;
     var alasan = $.trim($('#inpAlasanPengalihan').val() || '');
     var danaAwal = parseNominal($('#inpDanaAwal').val());
-    if (!alasan) {
-      App.toast('Keterangan anggaran wajib diisi.', 'warning');
-      $('#inpAlasanPengalihan').focus();
-      return;
-    }
 
     var payload = {
       kegiatan_id:       $('[name="kegiatan_id"]').val(),

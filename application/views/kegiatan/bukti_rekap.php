@@ -13,7 +13,7 @@
   </div>
   <div class="d-flex gap-2 align-items-center">
     <input type="text" class="form-control form-control-sm" id="inpVerifikatorNama" value="<?= html_escape($setting['verifikator_nama'] ?? '') ?>" placeholder="Nama Verifikator (boleh kosong)" style="width: 260px;">
-    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-1 shadow-sm" onclick="window.print()">
+    <button type="button" class="btn btn-primary d-inline-flex align-items-center gap-1 shadow-sm" onclick="cetakBukti()">
       <i class="bi bi-printer-fill"></i>
       <span>Cetak / Simpan PDF</span>
     </button>
@@ -32,14 +32,16 @@
       <h5 class="fw-bold text-uppercase text-decoration-underline mb-1" style="letter-spacing: 1px;">
         BUKTI REKAPITULASI PERJALANAN DINAS
       </h5>
-      <span class="small fw-semibold text-muted">
-        Nomor: <?= html_escape($kegiatan['no_surat_tugas'] ?: 'DRAFT/ST/' . date('Y')) ?>
-      </span>
     </div>
 
     <!-- Informasi Dasar Surat Tugas -->
     <table class="table table-sm table-borderless mb-4 small" style="font-size: 0.88rem;">
       <tbody>
+        <tr>
+          <td style="width: 25%;" class="fw-semibold text-muted">Nomor Surat Tugas</td>
+          <td style="width: 2%;">:</td>
+          <td class="fw-bold text-dark"><?= html_escape($kegiatan['no_surat_tugas'] ?: '-') ?></td>
+        </tr>
         <tr>
           <td style="width: 25%;" class="fw-semibold text-muted">Maksud / Tema</td>
           <td style="width: 2%;">:</td>
@@ -61,7 +63,7 @@
         <tr>
           <td class="fw-semibold text-muted">Tanggal Surat Tugas</td>
           <td>:</td>
-          <td><?= tgl_indo($kegiatan['tanggal_surat_tugas']) ?></td>
+          <td><?= tgl_indo_panjang($kegiatan['tanggal_surat_tugas']) ?></td>
         </tr>
         <tr>
           <td class="fw-semibold text-muted">Tahun Anggaran</td>
@@ -205,5 +207,32 @@ $(function(){
     $('#ttdVerifikatorNama').text(val !== '' ? val : '________________________');
   });
 });
+
+function cetakBukti() {
+  var current = $('#inpVerifikatorNama').val().trim();
+  if (window.Swal) {
+    Swal.fire({
+      title: 'Nama Verifikator',
+      input: 'text',
+      inputLabel: 'Boleh dikosongkan',
+      inputValue: current,
+      showCancelButton: true,
+      confirmButtonText: 'Cetak',
+      cancelButtonText: 'Batal'
+    }).then(function(result){
+      if (result.isConfirmed) {
+        var val = (result.value || '').trim();
+        $('#inpVerifikatorNama').val(val).trigger('input');
+        window.print();
+      }
+    });
+  } else {
+    var val = prompt('Nama Verifikator (boleh kosong):', current);
+    if (val !== null) {
+      $('#inpVerifikatorNama').val(val.trim()).trigger('input');
+      window.print();
+    }
+  }
+}
 </script>
 

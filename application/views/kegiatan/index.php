@@ -78,15 +78,15 @@
         </div>
         <div class="modal-body p-4">
           <div class="row g-3">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-4">
               <label class="form-label small fw-semibold">No. Surat Tugas <span class="text-danger">*</span></label>
               <input class="form-control" name="no_surat_tugas" id="inpNoSurat" placeholder="Contoh: 090/ST/DPRD/2026" required>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-4">
               <label class="form-label small fw-semibold">Tanggal Surat Tugas <span class="text-danger">*</span></label>
               <input class="form-control" type="date" name="tanggal_surat_tugas" id="inpTglSurat" required>
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-4">
               <label class="form-label small fw-semibold">Tahun Anggaran <span class="text-danger">*</span></label>
               <select class="form-select" id="inpTahunAnggaran" required>
                 <?php foreach (($tahun_anggaran ?? array()) as $ta): ?>
@@ -212,7 +212,7 @@ $(function(){
     $('#headerIdInput').val('');
     $('#inpTahunAnggaran').prop('disabled', false).val($('#filterTahunKegiatan').val() || '<?= (int)$tahun_aktif_id ?>');
     $('#headerTahunHidden').val($('#inpTahunAnggaran').val());
-    $('#inpTglSurat').val(new Date().toISOString().split('T')[0]);
+    $('#inpTglSurat').val('');
     $('#modalHeaderTitle').html('<i class="bi bi-file-earmark-plus text-primary me-1"></i> Surat Tugas Baru (Parent Data)');
     bootstrap.Modal.getOrCreateInstance('#modalSuratTugas').show();
   });
