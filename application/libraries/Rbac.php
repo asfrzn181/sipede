@@ -46,7 +46,7 @@ class Rbac
         $roleNama = strtolower((string)($user['role_nama'] ?? ''));
         $roleId = (int)($user['role_id'] ?? 0);
         return $role === 'super_admin' || $role === 'superadmin' || $role === 'admin'
-            || str_contains($roleNama, 'super admin') || $roleId === 1 || !empty($user['is_super_admin']);
+            || strpos($roleNama, 'super admin') !== false || $roleId === 1 || !empty($user['is_super_admin']);
     }
 
     public function can(string $kode): bool

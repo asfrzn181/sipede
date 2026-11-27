@@ -5,7 +5,7 @@ if (is_file(__DIR__ . '/.env')) {
     $envLines = file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($envLines as $line) {
         $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) continue;
+        if ($line === '' || strpos($line, '#') === 0) continue;
         if (str_contains($line, '=')) {
             list($key, $val) = explode('=', $line, 2);
             $key = trim($key);
