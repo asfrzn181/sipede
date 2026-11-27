@@ -1,12 +1,20 @@
 <?php
 
+// SIPEDE membutuhkan PHP >= 8.2 (lihat composer.json).
+if (PHP_VERSION_ID < 80200) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit('SIPEDE membutuhkan PHP 8.2 atau lebih baru. Versi PHP yang aktif saat ini: ' . PHP_VERSION
+        . '. Ubah versi PHP subdomain ini di cPanel (MultiPHP Manager / Select PHP Version) menjadi PHP 8.2 atau 8.3.');
+}
+
 // Otomatis memuat konfigurasi dari file .env jika tersedia (untuk kemudahan setup di cPanel)
 if (is_file(__DIR__ . '/.env')) {
     $envLines = file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($envLines as $line) {
         $line = trim($line);
         if ($line === '' || strpos($line, '#') === 0) continue;
-        if (str_contains($line, '=')) {
+        if (strpos($line, '=') !== false) {
             list($key, $val) = explode('=', $line, 2);
             $key = trim($key);
             $val = trim($val, " \t\n\r\0\x0B\"'");

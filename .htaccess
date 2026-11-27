@@ -55,3 +55,12 @@
 
 # Matikan directory listing
 Options -Indexes
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Aplikasi ini membutuhkan PHP >= 8.2 (lihat composer.json).
+# Jika server memakai PHP-FPM, atur lewat cPanel > MultiPHP Manager,
+# lalu blok ini akan ditulis otomatis oleh cPanel.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
