@@ -49,8 +49,14 @@
 
           <input type="hidden" name="tipe" id="tipePenerima" value="DPRD">
 
-          <label class="form-label small fw-semibold">Jabatan</label>
-          <input class="form-control mb-3" name="jabatan" placeholder="Contoh: Ketua / Anggota / Pendamping Ahli">
+          <label class="form-label small fw-semibold">Jabatan DPRD</label>
+          <select class="form-select mb-3" name="jabatan_dprd_id">
+            <option value="">-- Pilih Jabatan --</option>
+            <?php foreach (($jabatan_list ?? array()) as $jd): ?>
+              <option value="<?= (int)$jd['id'] ?>"><?= html_escape($jd['nama']) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <input type="hidden" name="jabatan" id="jabatanHidden">
 
           <!-- Periode — tampil hanya jika tipe = DPRD -->
           <div id="periodeSection">

@@ -4,7 +4,7 @@ class Penerima extends MY_Controller {
     public function __construct() {
         parent::__construct();
         $this->require_login();
-        $this->load->model('Penerima_model');
+        $this->load->model(array('Penerima_model', 'Jabatan_dprd_model'));
     }
 
     public function index(): void {
@@ -22,6 +22,7 @@ class Penerima extends MY_Controller {
                 'rows'         => array(),
                 'can_manage'   => can('penerima.manage'),
                 'filter_tipe'  => $filterTipe,
+                'jabatan_list' => $this->Jabatan_dprd_model->all(),
             )
         ));
     }
@@ -91,13 +92,16 @@ class Penerima extends MY_Controller {
     public function save(): void {
         $this->require_permission('penerima.manage');
         $id   = decrypt_id($this->input->post('id'));
+        $jabatanId = (int)$this->input->post('jabatan_dprd_id');
+        $jabatanMaster = $jabatanId ? $this->Jabatan_dprd_model->find($jabatanId) : null;
         $data = array(
-            'nama'          => $this->input->post('nama', TRUE),
-            'tipe'          => 'DPRD',
-            'jabatan'       => $this->input->post('jabatan', TRUE),
-            'periode_mulai' => $this->input->post('periode_mulai') ? (int)$this->input->post('periode_mulai') : NULL,
-            'periode_akhir' => $this->input->post('periode_akhir') ? (int)$this->input->post('periode_akhir') : NULL,
-            'is_active'     => (int)$this->input->post('is_active'),
+            'nama'             => $this->input->post('nama', TRUE),
+            'tipe'             => 'DPRD',
+            'jabatan'          => $jabatanMaster ? $jabatanMaster['nama'] : $this->input->post('jabatan', TRUE),
+            'jabatan_dprd_id'  => $jabatanId ?: null,
+            'periode_mulai'    => $this->input->post('periode_mulai') ? (int)$this->input->post('periode_mulai') : NULL,
+            'periode_akhir'    => $this->input->post('periode_akhir') ? (int)$this->input->post('periode_akhir') : NULL,
+            'is_active'        => (int)$this->input->post('is_active'),
         );
         if (!$data['nama']) {
             $this->respond(FALSE, 'Nama wajib diisi.', array(), array('nama' => 'Nama wajib diisi.'), 422);
