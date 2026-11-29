@@ -25,7 +25,7 @@
 # Uploads directory (user uploaded logos)
 /uploads/logo/*
 !/uploads/logo/.gitkeep
-
+/uploads/akun_pendamping.xlsx
 # Netscape cookie / debug files
 *.txt.cookie
 c_dt.txt
