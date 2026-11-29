@@ -3,15 +3,16 @@ deployment:
   tasks:
     # --------------------------------------------------------------------------
     # Konfigurasi Deployment cPanel Git™ Version Control
-    # Sesuaikan YOUR_CPANEL_USERNAME dengan username cPanel hosting Anda.
-    # Jika menggunakan domain utama: /home/YOUR_CPANEL_USERNAME/public_html/
-    # Jika menggunakan subdomain:    /home/YOUR_CPANEL_USERNAME/sipede.domain.com/
+    # Path subdomain SIPEDE di server saat ini.
+    # Jika username / folder berubah, sesuaikan baris DEPLOYPATH di bawah.
     # --------------------------------------------------------------------------
-    - export DEPLOYPATH=/home/YOUR_CPANEL_USERNAME/public_html/
+    - export DEPLOYPATH=/home/dprdbangka/public_html/sipede.dprd.bangka.go.id/
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R application $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R uploads $DEPLOYPATH
+    # vendor ikut di-commit di repo ini; salin jika ada
+    - (/bin/cp -R vendor $DEPLOYPATH) || true
     - /bin/cp index.php $DEPLOYPATH
     - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp composer.json $DEPLOYPATH

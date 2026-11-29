@@ -165,7 +165,7 @@
                       <div class="row g-3">
                         <div class="col-12 col-md-6">
                           <label class="form-label small fw-semibold">Label Atas Tanda Tangan</label>
-                          <input type="text" class="form-control" name="verifikator_label" id="inpverifikatorLabel" value="<?= html_escape($setting['verifikator_label']) ?>" placeholder="Contoh: verifikator Pengeluaran">
+                          <input type="text" class="form-control" name="verifikator_label" id="inpverifikatorLabel" value="<?= html_escape($setting['verifikator_label']) ?>" placeholder="Contoh: Verifikator Pengeluaran">
                         </div>
                         <div class="col-12 col-md-6">
                           <label class="form-label small fw-semibold">Jabatan</label>

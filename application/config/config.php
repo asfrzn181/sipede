@@ -22,7 +22,8 @@ $scriptDir = str_replace('\\', '/', dirname($scriptName));
 $basePath = ($scriptDir === '.' || $scriptDir === '/' || $scriptDir === '') ? '/' : rtrim($scriptDir, '/') . '/';
 
 $config['base_url'] = $scheme . '://' . $host . $basePath;
-$config['index_page'] = getenv('APP_INDEX_PAGE') !== false ? (string)getenv('APP_INDEX_PAGE') : 'index.php';
+$indexPageEnv = $_SERVER['APP_INDEX_PAGE'] ?? getenv('APP_INDEX_PAGE');
+$config['index_page'] = $indexPageEnv !== false ? (string)$indexPageEnv : 'index.php';
 $config['enable_query_strings'] = FALSE;
 $config['controller_trigger'] = 'c';
 $config['function_trigger'] = 'm';
@@ -31,7 +32,8 @@ $config['subclass_prefix'] = 'MY_';
 $config['enable_hooks'] = FALSE;
 $config['uri_protocol'] = 'REQUEST_URI';
 $config['permitted_uri_chars'] = 'a-z A-Z 0-9~%.:_\-';
-$config['encryption_key'] = getenv('ENCRYPTION_KEY') ?: 'ganti-kunci-enkripsi-anggaran-dprd-2026';
+$encryptionKeyEnv = $_SERVER['ENCRYPTION_KEY'] ?? getenv('ENCRYPTION_KEY');
+$config['encryption_key'] = $encryptionKeyEnv ?: 'ganti-kunci-enkripsi-anggaran-dprd-2026';
 $config['sess_driver'] = 'database';
 $config['sess_cookie_name'] = 'sipede_session';
 $config['sess_save_path'] = 'ci_sessions';
@@ -44,7 +46,7 @@ $config['csrf_expire'] = 7200;
 $config['csrf_regenerate'] = FALSE;
 $config['cookie_path'] = '/';
 $config['cookie_domain'] = '';
-$cookieSecureEnv = getenv('APP_COOKIE_SECURE');
+$cookieSecureEnv = $_SERVER['APP_COOKIE_SECURE'] ?? getenv('APP_COOKIE_SECURE');
 $config['cookie_secure'] = $cookieSecureEnv !== false
     ? (string)$cookieSecureEnv === '1'
     : $scheme === 'https';

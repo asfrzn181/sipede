@@ -18,13 +18,16 @@ if (is_file(__DIR__ . '/.env')) {
             list($key, $val) = explode('=', $line, 2);
             $key = trim($key);
             $val = trim($val, " \t\n\r\0\x0B\"'");
-            if (!isset($_SERVER[$key])) {
+            // Nilai dari .env mengisi variabel yang belum ada ATAU masih kosong.
+            if (!isset($_SERVER[$key]) || $_SERVER[$key] === '') {
                 $_SERVER[$key] = $val;
             }
-            if (!isset($_ENV[$key])) {
+            if (!isset($_ENV[$key]) || $_ENV[$key] === '') {
                 $_ENV[$key] = $val;
             }
-            putenv("{$key}={$val}");
+            if (function_exists('putenv')) {
+                putenv("{$key}={$val}");
+            }
         }
     }
 }

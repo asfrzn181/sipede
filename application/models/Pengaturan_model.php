@@ -39,7 +39,7 @@ class Pengaturan_model extends CI_Model
                     `pptk_pangkat` VARCHAR(100) NULL DEFAULT 'Penata Tk. I (III/d)',
 
                     -- Penandatangan 2: verifikator Pengeluaran
-                    `verifikator_label` VARCHAR(100) NOT NULL DEFAULT 'verifikator Pengeluaran',
+                    `verifikator_label` VARCHAR(100) NOT NULL DEFAULT 'Verifikator Pengeluaran',
                     `verifikator_jabatan` VARCHAR(150) NOT NULL DEFAULT 'verifikator Pengeluaran',
                     `verifikator_nama` VARCHAR(150) NOT NULL DEFAULT 'SITI NURHALIZA, S.Ak.',
                     `verifikator_nip` VARCHAR(50) NOT NULL DEFAULT '19881120 201101 2 004',
@@ -74,7 +74,7 @@ class Pengaturan_model extends CI_Model
                 'pptk_nip'          => '19820415 200501 1 008',
                 'pptk_pangkat'      => 'Penata Tk. I (III/d)',
 
-                'verifikator_label'   => 'verifikator Pengeluaran',
+                'verifikator_label'   => 'Verifikator Pengeluaran',
                 'verifikator_jabatan' => 'verifikator Pengeluaran',
                 'verifikator_nama'    => 'SITI NURHALIZA, S.Ak.',
                 'verifikator_nip'     => '19881120 201101 2 004',

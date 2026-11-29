@@ -237,8 +237,8 @@ INSERT INTO `pengaturan_dokumen` (
   'BAMBANG SUSANTO, S.E., M.M.',
   '19820415 200501 1 008',
   'Penata Tk. I (III/d)',
-  'verifikator Pengeluaran',
-  'verifikator Pengeluaran',
+  'Verifikator Pengeluaran',
+  'Verifikator Pengeluaran',
   'SITI NURHALIZA, S.Ak.',
   '19881120 201101 2 004',
   'Penata Muda Tk. I (III/b)'
